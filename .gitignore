@@ -1,6 +1,10 @@
 .DS_Store
 __pycache__/
+.ruff_cache/
+*.py[cod]
 .venv/
+.venv-cache/
+.rank-cache/
 .env
 .ipynb_checkpoints/
 catboost_info/

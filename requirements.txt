@@ -5,3 +5,9 @@ scikit-learn==1.7.2
 xgboost==3.2.0
 nltk==3.9.2
 rapidfuzz==3.14.7
+pyarrow==26.0.1
+lightgbm==4.7.0
+catboost==1.2.10
+transformers==4.57.3
+sentencepiece==0.2.3
+torch==2.8.0

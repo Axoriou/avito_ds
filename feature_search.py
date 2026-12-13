@@ -245,25 +245,3 @@ def relative_features(x, k):
         rank = x[col].groupby(s, sort=False).rank(pct=True)
         result[col + "_rank_by_ctr"] = rank - x.pctr_rank
     return result.astype("float32")
-
-
-def boosted_scores(train_keys, train_values, values, seed=14, depth=5, rounds=240):
-    import xgboost as xgb
-    from solve import dcg
-
-    model = xgb.XGBRegressor(
-        n_estimators=rounds,
-        learning_rate=0.07,
-        max_depth=depth,
-        min_child_weight=15,
-        reg_lambda=8,
-        tree_method="hist",
-        max_bin=128,
-        n_jobs=5,
-        colsample_bytree=0.8,
-        random_state=seed,
-        objective="reg:logistic",
-    )
-    weights = 1 / train_keys.search_id.map(dcg(train_keys, train_keys.target)).to_numpy()
-    model.fit(train_values, train_keys.target.to_numpy() / 3, sample_weight=weights)
-    return model.predict(values)
