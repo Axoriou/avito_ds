@@ -8,7 +8,8 @@ import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
-from train_v3 import matrix, CACHE
+from ranking import CACHE
+from ranking.trees import matrix
 
 
 # Оставляем признаки с устойчивым смыслом на разных днях.
@@ -44,10 +45,12 @@ pctr_spread ctr_quantile title_share price_share seen_share t_latin attr_extra""
 )
 
 
-def preprocess(a, b, names, reduced=False):
+def preprocess(a, b, names, reduced=False, extra_columns=(), extra_logs=()):
     """Параметры стандартизации вычисляются только по обучающим строкам."""
 
     def wanted(col):
+        if col in extra_columns:
+            return True
         if col.startswith(("e5", "ru_", "mm_")) or col in {"mm", "ru"}:
             return not reduced or "_local_" not in col
         if (
@@ -68,7 +71,7 @@ def preprocess(a, b, names, reduced=False):
     for j, i in enumerate(cols):
         name = names[i]
         x, y = a[:, i], b[:, i]
-        if name in LOG:
+        if name in LOG or name in extra_logs:
             x, y = np.log1p(x.clip(min=0)), np.log1p(y.clip(min=0))
         mu, sd = np.nanmean(x), max(0.04, np.nanstd(x))
         if not np.isfinite(mu + sd):
@@ -177,8 +180,14 @@ def run(cutoff, extras, tag, seeds, epochs, trace=False):
     tr, va, a, b, names = matrix(cutoff, extras)
     t = time.monotonic()
     head = []
+    additional, logs = (), ()
+    if "title4" in extras:
+        from ranking.title_features import TEXT_COLUMNS, TIME_COLUMNS, VALUE_COLUMNS, OTHER_COLUMNS
+
+        additional = TEXT_COLUMNS + TIME_COLUMNS + VALUE_COLUMNS + OTHER_COLUMNS
+        logs = ("near_minute", "near_hour", "near_six_hours")
     for reduced in (False, True):
-        u, v = preprocess(a, b, names, reduced)
+        u, v = preprocess(a, b, names, reduced, additional, logs)
         print(cutoff, device, u.shape, v.shape, flush=True)
         x, z = torch.as_tensor(u, device=device), torch.as_tensor(v, device=device)
         del u, v

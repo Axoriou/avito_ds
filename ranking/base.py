@@ -2,14 +2,11 @@
 import re
 from collections import Counter
 from functools import lru_cache
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from nltk.stem.snowball import RussianStemmer
 
-ROOT = Path(__file__).resolve().parent
-KEYS = ["search_id", "item_id"]
 RAW = ["pctr", "price", "item_age_days", "category", "location_id", "user_known",
        "user_history_present", "user_views_7d", "user_item_views_7d", "user_logcat_views_7d",
        "user_item_hours_since_view", "user_logcat_view_share_7d", "user_logcat_hours_since_view",

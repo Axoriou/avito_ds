@@ -1,12 +1,13 @@
 """Загрузка фиксированных ревизий моделей. На сервер уходят только запросы файлов."""
 
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 import hashlib
 import json
 import shutil
 import time
 import urllib.request
+
+from ranking import CACHE
 
 MODELS = {
     "e5": ("intfloat/multilingual-e5-small", "614241f622f53c4eeff9890bdc4f31cfecc418b3"),
@@ -16,7 +17,6 @@ MODELS = {
         "1427fd652930e4ba29e8149678df786c240d8825",
     ),
 }
-ROOT = Path(__file__).resolve().parent / ".rank-cache"
 HASHES = {
     "e5": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
     "mm": "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4",
@@ -26,7 +26,7 @@ HASHES = {
 
 def get_model(key):
     model, rev = MODELS[key]
-    folder = ROOT / key
+    folder = CACHE / key
     folder.mkdir(exist_ok=True, parents=True)
     weights = folder / "model.safetensors"
     ready = False

@@ -6,8 +6,9 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from prepare_v3 import raw_file, rows, CACHE
-from feature_search import normalize
+from ranking import CACHE
+from ranking.prepare import raw_file, rows
+from ranking.features import normalize
 
 
 def prev_impression(part):

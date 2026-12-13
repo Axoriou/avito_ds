@@ -8,8 +8,9 @@ from functools import cached_property
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-from solve import KEYS, dcg
-from prepare_v3 import rows, CACHE
+from ranking import CACHE, KEYS
+from ranking.base import dcg
+from ranking.prepare import rows
 
 
 class Groups:

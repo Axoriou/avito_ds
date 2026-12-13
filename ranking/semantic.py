@@ -11,7 +11,8 @@ import numpy as np
 import pandas as pd
 import torch
 from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
-from prepare_v3 import rows, CACHE
+from ranking import CACHE
+from ranking.prepare import rows
 
 
 @torch.inference_mode()

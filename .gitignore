@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 .venv-cache/
 .rank-cache/
+/output/
 .env
 .ipynb_checkpoints/
 catboost_info/

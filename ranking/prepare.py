@@ -3,8 +3,9 @@
 import gc
 import pandas as pd
 
-from solve import ROOT, KEYS, features
-from feature_search import (
+from ranking import CACHE, DATA, KEYS
+from ranking.base import features
+from ranking.features import (
     text_features,
     market_features,
     repeat_features,
@@ -12,14 +13,12 @@ from feature_search import (
     history_features,
 )
 
-CACHE = ROOT / ".rank-cache"
-
 
 def raw_file(part):
     CACHE.mkdir(exist_ok=True)
     file = CACHE / f"{part}.parquet"
     if not file.exists():
-        pd.read_csv(ROOT / f"{part}.csv.gz", dtype=dict.fromkeys(KEYS, str)).to_parquet(
+        pd.read_csv(DATA / f"{part}.csv.gz", dtype=dict.fromkeys(KEYS, str)).to_parquet(
             file, index=False
         )
     return file

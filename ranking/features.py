@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from rapidfuzz import fuzz
 
-from solve import TOKEN, stem
+from ranking.base import TOKEN, stem
 
 # Частые варианты записи одной марки и единиц измерения.
 ALIASES = {}
