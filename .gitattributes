@@ -1,0 +1,4 @@
+*.csv.gz filter=lfs diff=lfs merge=lfs -text
+sample_submission.csv filter=lfs diff=lfs merge=lfs -text
+submission*.csv filter=lfs diff=lfs merge=lfs -text
+submission*.txt -text
